@@ -19,7 +19,7 @@ The code is written for reading. Each file is small, every tensor shape is annot
 |---|---|---|---|
 | 01 | [Transformers](lectures/01-transformers/) | 2026-09-25 | 🟢 in progress |
 | 02 | [Large Language Models](lectures/02-large-language-models/) | 2026-10-02 | ✅ done |
-| 03 | LLM Training | 2026-10-09 | ⚪ planned |
+| 03 | [LLM Training](lectures/03-llm-training/) | 2026-10-09 | ✅ done |
 | 04 | Reinforcement Learning with LLMs | 2026-10-16 | ⚪ planned |
 | 05 | LLM Systems | 2026-10-30 | ⚪ planned |
 | 06 | AI Agents | 2026-11-06 | ⚪ planned |
@@ -57,11 +57,13 @@ cme295-companion/
 ├── lectures/
 │   ├── 01-transformers/
 │   │   └── ...
-│   └── 02-large-language-models/
+│   ├── 02-large-language-models/
+│   │   └── ...
+│   └── 03-llm-training/
 │       ├── README.md            # lecture guide
 │       ├── EXERCISES.md         # practice problems
 │       ├── demo.py              # runnable walk-through
-│       ├── l02/                 # importable package with the implementations
+│       ├── l03/                 # importable package with the implementations
 │       └── tests/               # pytest suite for this lecture
 └── pyproject.toml
 ```

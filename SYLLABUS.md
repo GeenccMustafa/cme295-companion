@@ -58,9 +58,9 @@ Legend: 🟢 in progress · ✅ done · ⚪ planned
 
 ---
 
-## Lecture 03: LLM Training ⚪
+## Lecture 03: LLM Training ✅
 
-**Date:** 2026-10-09
+**Date:** 2026-10-09 · **Folder:** [lectures/03-llm-training](lectures/03-llm-training/)
 
 **Topics:** pretraining · supervised finetuning (SFT) · parameter-efficient finetuning (LoRA) · preference tuning (RLHF, DPO) · reasoning · on-policy distillation · distillation to small models
 
@@ -71,7 +71,17 @@ Legend: 🟢 in progress · ✅ done · ⚪ planned
 - Derive the Bradley-Terry model and the DPO loss
 - Explain GRPO and on-policy distillation at a high level
 
-**Code (planned):** tiny pretraining loop · SFT with loss masking · LoRA layer · reward model with Bradley-Terry loss · DPO loss
+**Code:**
+- [x] Cross-entropy, perplexity and bits per byte
+- [x] Data mixtures, concatenate-and-chunk and best-fit packing
+- [x] RoPE context extension: position interpolation, NTK-aware scaling, YaRN
+- [x] Tiny pretraining loop (a fixed-window neural LM with hand-written, gradient-checked backpropagation)
+- [x] SFT with a chat template and loss masking
+- [x] LoRA layer with merging
+- [x] Reward model with the Bradley-Terry loss
+- [x] KL-regularized RLHF objective and the DPO loss
+
+GRPO and on-policy distillation are covered in the guide and exercises; their code belongs to Lecture 04.
 
 ---
 
