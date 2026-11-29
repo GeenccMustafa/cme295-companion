@@ -11,4 +11,6 @@ parameter-efficient finetuning and preference tuning. Builds on Lecture 01
     Data mixtures, concatenate-and-chunk and best-fit packing.
 ``long_context``
     Position interpolation, NTK-aware scaling and YaRN for RoPE.
+``tiny_lm``
+    A trainable fixed-window language model with hand-written gradients.
 """
