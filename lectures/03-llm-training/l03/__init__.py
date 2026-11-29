@@ -7,4 +7,6 @@ parameter-efficient finetuning and preference tuning. Builds on Lecture 01
 
 ``metrics``
     Log-likelihood, perplexity and bits per byte.
+``data``
+    Data mixtures, concatenate-and-chunk and best-fit packing.
 """
