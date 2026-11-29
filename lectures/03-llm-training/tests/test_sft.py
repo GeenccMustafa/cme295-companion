@@ -6,8 +6,11 @@ from l03.sft import pad_batch, render_chat, render_prompt, respond
 from l03.tiny_lm import TinyLM, Vocabulary, fit, language_model_loss
 
 CONVERSATIONS = [
-    [("user", "can I put my teddy bear in the washer ?"), ("assistant", "no , wash it by hand .")],
-    [("user", "suggest an activity with my teddy bear"), ("assistant", "read poetry together .")],
+    [
+        ("user", "is the washing machine safe for my teddy bear ?"),
+        ("assistant", "no , wash it by hand ."),
+    ],
+    [("user", "what can I do with my teddy bear today"), ("assistant", "read poetry together .")],
     [("user", "is my teddy bear cute"), ("assistant", "yes , very cute .")],
 ]
 VOCAB = Vocabulary.build(content for conv in CONVERSATIONS for _, content in conv)

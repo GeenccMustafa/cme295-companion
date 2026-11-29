@@ -144,7 +144,13 @@ class Vocabulary:
         return self._ids["[PAD]"]
 
     def encode(self, text: str) -> list[int]:
-        """Split on whitespace and map every word to its id."""
+        """Split on whitespace and map every word to its id.
+
+        Raises
+        ------
+        KeyError
+            If a word is not in the vocabulary; there is no unknown token.
+        """
         return [self._ids[w] for w in text.split()]
 
     def decode(self, ids: Iterable[int]) -> str:

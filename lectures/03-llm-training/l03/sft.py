@@ -1,8 +1,8 @@
 r"""Supervised finetuning: chat templates and loss masking.
 
-A pretrained model continues text; asked "Can I put my teddy bear in the
-washer?", it may well answer with more facts about teddy bears, because
-that is what text on the internet does. Supervised finetuning (SFT)
+A pretrained model continues text; asked whether a teddy bear can go in
+the washing machine, it may well reply with more facts about teddy bears,
+because that is what text on the internet does. Supervised finetuning (SFT)
 changes this behaviour by training on examples of the behaviour we want:
 conversations in which an assistant answers a user. When those
 conversations are instructions and their answers, SFT is called
@@ -14,7 +14,7 @@ The objective is still next-token prediction, with two changes:
   special tokens marking who speaks. This module uses the layout of the
   lecture's end-to-end example::
 
-      [BOS] [user] cute bear ? [assistant] teddy for sure [EOS]
+      [BOS] [user] is my bear cute ? [assistant] yes , very cute [EOS]
 
   Released models each define their own template (ChatML's
   ``<|im_start|>``, Llama's ``<|start_header_id|>``, ...), and a model
@@ -44,12 +44,13 @@ References
 
 Examples
 --------
->>> vocab = Vocabulary.build(["cute bear ? teddy for sure"])
->>> ids, mask = render_chat([("user", "cute bear ?"), ("assistant", "teddy for sure")], vocab)
+>>> vocab = Vocabulary.build(["is my bear cute ? yes , very cute"])
+>>> chat = [("user", "is my bear cute ?"), ("assistant", "yes , very cute")]
+>>> ids, mask = render_chat(chat, vocab)
 >>> vocab.decode(ids)
-'[BOS] [user] cute bear ? [assistant] teddy for sure [EOS]'
+'[BOS] [user] is my bear cute ? [assistant] yes , very cute [EOS]'
 >>> mask
-[0, 0, 0, 0, 0, 0, 1, 1, 1, 1]
+[0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]
 """
 
 from __future__ import annotations

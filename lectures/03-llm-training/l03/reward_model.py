@@ -39,7 +39,7 @@ updates, pairs it already ranks correctly with a wide margin almost none.
 Only reward *differences* enter the loss, so adding a constant to every
 reward changes nothing. A bias in the scalar head would never receive a
 gradient, which is why the head here has none; InstructGPT instead shifts
-its trained reward model so that reference answers score 0 on average.
+its trained reward model so that labeler demonstrations score 0 on average.
 When labellers rank :math:`K` responses at once, all :math:`\binom{K}{2}`
 pairs are used (:func:`ranking_to_pairs`); InstructGPT used :math:`K`
 between 4 and 9.

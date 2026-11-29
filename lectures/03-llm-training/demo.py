@@ -33,24 +33,27 @@ from l03.sft import pad_batch, render_chat, respond
 from l03.tiny_lm import TinyLM, Vocabulary, fit
 
 PRETRAINING = [
-    "my cute teddy bear is reading by the window .",
-    "the teddy bear holds a book almost bigger than him .",
-    "a teddy bear is made of cotton and soft fur .",
-    "the bear reads poetry with his friends in the evening .",
-    "a teddy bear is a great friend because it gives comfort .",
-    "teddy bears are often made of polyester and cotton .",
+    "my teddy bear sits on the shelf next to a lamp .",
+    "the little bear likes long books and warm tea .",
+    "a teddy bear is stuffed with cotton and has soft fur .",
+    "in the evening the bear reads poetry with his friends .",
+    "children love a teddy bear because it feels safe and warm .",
+    "most teddy bears are sewn from cotton or wool .",
 ]
-WASHER = [("user", "can I put my teddy bear in the washer ?")]
-ACTIVITY = [("user", "suggest an activity with my teddy bear")]
-FRIEND = [("user", "why is a teddy bear a great friend")]
-WASHER_SHORT, WASHER_GENTLE = "no , wash it by hand .", "better not , a gentle hand wash is safer ."
+WASHER = [("user", "is the washing machine safe for my teddy bear ?")]
+ACTIVITY = [("user", "what can I do with my teddy bear today")]
+FRIEND = [("user", "why do children love teddy bears")]
+WASHER_SHORT, WASHER_GENTLE = (
+    "no , wash it by hand .",
+    "better not , a soft hand wash protects it .",
+)
 # Two demonstrations answer the washer question, so the SFT model is torn between them;
 # preference tuning then decides which one it should prefer.
 SFT_DATA = [
     [*WASHER, ("assistant", WASHER_SHORT)],
     [*WASHER, ("assistant", WASHER_GENTLE)],
     [*ACTIVITY, ("assistant", "read poetry together .")],
-    [*FRIEND, ("assistant", "it gives comfort .")],
+    [*FRIEND, ("assistant", "it feels safe and warm .")],
 ]
 LORA_TASK = [
     [("user", "say hello"), ("assistant", "hello , cute teddy bear !")],
@@ -58,8 +61,8 @@ LORA_TASK = [
 ]
 PREFERENCES = [
     (WASHER, WASHER_GENTLE, WASHER_SHORT),
-    (ACTIVITY, "read poetry together .", "do not spend time with your teddy bear ."),
-    (ACTIVITY, "watch a movie together .", "ignore it ."),
+    (ACTIVITY, "read poetry together .", "nothing , it is just a toy ."),
+    (ACTIVITY, "build a blanket fort together .", "ignore it ."),
 ]
 
 
@@ -161,6 +164,7 @@ def supervised_finetuning(model: TinyLM, vocab: Vocabulary) -> TinyLM:
     print(f"SFT loss {losses[0]:.2f} -> {losses[-1]:.3f}")
     for prompt in (WASHER, ACTIVITY, FRIEND):
         print(f"  {prompt[0][1]!r} -> {respond(sft, vocab, prompt, rng())!r}")
+    print("  (the washer question has two demonstrations; the DPO section shows the tie)")
     return sft
 
 

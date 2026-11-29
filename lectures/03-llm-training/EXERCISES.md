@@ -4,7 +4,7 @@ Pen-and-paper questions first, then coding tasks that extend the code in [l03/](
 
 ## Concepts
 
-1. **Teacher forcing.** During pretraining on "The teddy bear is reading", what context does the model condition on when it predicts "is"? Why can every position of a sequence be trained in parallel, while generation is sequential?
+1. **Teacher forcing.** During pretraining on "my bear reads a book", what context does the model condition on when it predicts "reads"? Why can every position of a sequence be trained in parallel, while generation is sequential?
 
 2. **Cross-entropy and perplexity.** A model gives the correct next token probabilities 0.7, 0.25 and 0.1. Compute the loss and the perplexity, and check them with `token_log_probs` and `perplexity`. What is the loss of a uniform model over 128,000 tokens?
 
@@ -16,7 +16,7 @@ Pen-and-paper questions first, then coding tasks that extend the code in [l03/](
 
 6. **Context extension.** A 4K model is extended to 16K with position interpolation. Which position does token 10,000 get? Why does interpolation make neighbouring tokens harder to tell apart? Compute the NTK-aware base for d = 128 and s = 4, and say which coordinate pairs YaRN leaves unchanged. Check with `interpolate_positions`, `ntk_aware_base` and `yarn_frequencies`.
 
-7. **Base versus instruct.** A model reaches a low pretraining loss but answers "Can I put my teddy bear in the washer?" with facts about teddy bear materials. Why does low loss not make it a helpful assistant, and what does SFT change?
+7. **Base versus instruct.** A model reaches a low pretraining loss but answers a question about washing a teddy bear with facts about what teddy bears are made of. Why does low loss not make it a helpful assistant, and what does SFT change?
 
 8. **Few-shot versus SFT.** What is the difference between putting examples in the prompt and finetuning on them? Which one changes the weights?
 

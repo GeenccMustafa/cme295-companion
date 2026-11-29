@@ -103,7 +103,7 @@ Sources: [DeepSeek-V3 config](https://huggingface.co/deepseek-ai/DeepSeek-V3/blo
 
 ## Code in this folder
 
-This lecture reuses `rope_frequencies` from [l02/rope.py](../02-large-language-models/l02/rope.py) and `sample_next_token` from [l02/decoding.py](../02-large-language-models/l02/decoding.py). The tests compare against `cross_entropy` from [l01/transformer.py](../01-transformers/l01/transformer.py) and `apply_rope` from Lecture 02; the demo also uses the Lecture 01 BPE tokenizer.
+This lecture reuses `rope_frequencies` from [l02/rope.py](../02-large-language-models/l02/rope.py) and `sample_next_token` from [l02/decoding.py](../02-large-language-models/l02/decoding.py). The tests compare against `cross_entropy` from [l01/transformer.py](../01-transformers/l01/transformer.py) and `apply_rope` from Lecture 02; the demo also uses the Lecture 01 BPE tokenizer and `softmax`.
 
 | File | What it implements |
 |---|---|

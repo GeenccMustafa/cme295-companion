@@ -20,7 +20,7 @@ from l03.reward_model import PreferencePair, bradley_terry_probability
 from l03.tiny_lm import TinyLM, Vocabulary, numerical_gradients
 
 logp = np.log
-PROMPT = [("user", "can I put my teddy bear in the washer ?")]
+PROMPT = [("user", "is the washing machine safe for my teddy bear ?")]
 CHOSEN, REJECTED = "better not , wash it by hand .", "teddy bears are made of cotton ."
 VOCAB = Vocabulary.build([PROMPT[0][1], CHOSEN, REJECTED])
 

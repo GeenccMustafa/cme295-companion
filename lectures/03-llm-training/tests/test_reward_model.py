@@ -15,9 +15,9 @@ from l03.reward_model import (
 from l03.sft import render_chat
 from l03.tiny_lm import TinyLM, Vocabulary, fit
 
-PROMPT = [("user", "suggest an activity with my teddy bear")]
+PROMPT = [("user", "what can I do with my teddy bear today")]
 PAIRS = [
-    ("watch a movie together .", "do not spend time with your teddy bear ."),
+    ("build a blanket fort together .", "nothing , it is just a toy ."),
     ("read poetry together .", "ignore it ."),
     ("have a picnic outside .", "throw it away ."),
 ]
