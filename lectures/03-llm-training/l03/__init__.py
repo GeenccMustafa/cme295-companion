@@ -13,4 +13,6 @@ parameter-efficient finetuning and preference tuning. Builds on Lecture 01
     Position interpolation, NTK-aware scaling and YaRN for RoPE.
 ``tiny_lm``
     A trainable fixed-window language model with hand-written gradients.
+``sft``
+    Chat templates and loss masking for supervised finetuning.
 """
