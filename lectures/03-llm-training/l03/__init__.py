@@ -9,4 +9,6 @@ parameter-efficient finetuning and preference tuning. Builds on Lecture 01
     Log-likelihood, perplexity and bits per byte.
 ``data``
     Data mixtures, concatenate-and-chunk and best-fit packing.
+``long_context``
+    Position interpolation, NTK-aware scaling and YaRN for RoPE.
 """
