@@ -10,26 +10,10 @@ from l03.tiny_lm import (
     fit,
     generate,
     language_model_loss,
+    numerical_gradients,
 )
 
 CORPUS = "the bear reads a book . the bear drinks tea . a bear reads poetry ."
-
-
-def numerical_gradients(model, loss_fn, eps=1e-6):
-    """Central finite differences of loss_fn() with respect to every trainable weight."""
-    grads = {}
-    for name, param in model.trainable_parameters().items():
-        grad = np.zeros_like(param)
-        for idx in np.ndindex(param.shape):
-            old = param[idx]
-            param[idx] = old + eps
-            plus = loss_fn()
-            param[idx] = old - eps
-            minus = loss_fn()
-            param[idx] = old
-            grad[idx] = (plus - minus) / (2 * eps)
-        grads[name] = grad
-    return grads
 
 
 def small_model(**kwargs):

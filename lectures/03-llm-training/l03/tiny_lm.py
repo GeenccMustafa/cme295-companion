@@ -62,7 +62,7 @@ True
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 import numpy as np
@@ -80,6 +80,7 @@ __all__ = [
     "fit",
     "generate",
     "language_model_loss",
+    "numerical_gradients",
     "sgd_step",
 ]
 
@@ -170,6 +171,13 @@ class Linear:
     def __init__(self, d_in: int, d_out: int, rng: np.random.Generator):
         self.W = rng.normal(0.0, 1.0 / np.sqrt(d_in), (d_in, d_out))
         self.b = np.zeros(d_out)
+
+    @classmethod
+    def from_weights(cls, W: np.ndarray, b: np.ndarray) -> Linear:
+        """Build a layer from existing weights (copied)."""
+        layer = cls.__new__(cls)
+        layer.W, layer.b = W.copy(), b.copy()
+        return layer
 
     def __call__(self, x: np.ndarray) -> np.ndarray:
         """Apply the layer to ``x`` of shape (..., d_in)."""
@@ -499,3 +507,42 @@ def generate(
         if next_id == stop_id:
             break
     return tokens
+
+
+def numerical_gradients(model: TinyLM, loss_fn: Callable[[], float], eps: float = 1e-6) -> Grads:
+    """Estimate the gradient of every trainable weight by finite differences.
+
+    Gradient checking is how hand-written backward passes are tested: each
+    weight is nudged by ``±eps`` and the change in the loss is measured.
+    It costs two loss evaluations per weight, so it is only usable on tiny
+    models.
+
+    Parameters
+    ----------
+    model : TinyLM
+        Model whose :meth:`TinyLM.trainable_parameters` are perturbed in place
+        (and restored).
+    loss_fn : callable
+        Recomputes the loss from the current weights.
+    eps : float, default 1e-6
+        Perturbation size.
+
+    Returns
+    -------
+    dict of str to numpy.ndarray
+        Central differences ``(L(w + eps) - L(w - eps)) / (2 eps)``, keyed
+        like :meth:`TinyLM.trainable_parameters`.
+    """
+    grads: Grads = {}
+    for name, param in model.trainable_parameters().items():
+        grad = np.zeros_like(param)
+        for idx in np.ndindex(param.shape):
+            original = param[idx]
+            param[idx] = original + eps
+            plus = loss_fn()
+            param[idx] = original - eps
+            minus = loss_fn()
+            param[idx] = original
+            grad[idx] = (plus - minus) / (2 * eps)
+        grads[name] = grad
+    return grads

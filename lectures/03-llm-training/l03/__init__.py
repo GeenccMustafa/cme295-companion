@@ -15,4 +15,6 @@ parameter-efficient finetuning and preference tuning. Builds on Lecture 01
     A trainable fixed-window language model with hand-written gradients.
 ``sft``
     Chat templates and loss masking for supervised finetuning.
+``lora``
+    Low-rank adapters: training, parameter counts and merging.
 """
