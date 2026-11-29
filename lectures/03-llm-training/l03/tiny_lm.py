@@ -258,6 +258,7 @@ class TinyLM:
     ):
         rng = np.random.default_rng(seed)
         self.context_size = context_size
+        self.d_hidden = d_hidden
         self.pad_id = pad_id
         self.embedding = rng.normal(0.0, 1.0, (vocab_size, d_embed))
         self.hidden = Linear(context_size * d_embed, d_hidden, rng)

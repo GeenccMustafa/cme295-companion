@@ -17,4 +17,6 @@ parameter-efficient finetuning and preference tuning. Builds on Lecture 01
     Chat templates and loss masking for supervised finetuning.
 ``lora``
     Low-rank adapters: training, parameter counts and merging.
+``reward_model``
+    Bradley-Terry preferences and a reward model with a scalar head.
 """
