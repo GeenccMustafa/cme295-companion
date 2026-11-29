@@ -19,4 +19,6 @@ parameter-efficient finetuning and preference tuning. Builds on Lecture 01
     Low-rank adapters: training, parameter counts and merging.
 ``reward_model``
     Bradley-Terry preferences and a reward model with a scalar head.
+``dpo``
+    The KL-regularized RLHF objective, its optimal policy and the DPO loss.
 """
