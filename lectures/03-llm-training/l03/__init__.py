@@ -1,0 +1,10 @@
+"""Lecture 03: LLM Training.
+
+From-scratch NumPy implementations of the stages that turn a randomly
+initialized network into an assistant: pretraining, supervised finetuning,
+parameter-efficient finetuning and preference tuning. Builds on Lecture 01
+(:mod:`l01.attention`) and Lecture 02 (:mod:`l02.rope`, :mod:`l02.decoding`).
+
+``metrics``
+    Log-likelihood, perplexity and bits per byte.
+"""
