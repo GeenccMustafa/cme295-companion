@@ -85,9 +85,9 @@ GRPO and on-policy distillation are covered in the guide and exercises; their co
 
 ---
 
-## Lecture 04: Reinforcement Learning with LLMs ⚪
+## Lecture 04: Reinforcement Learning with LLMs ✅
 
-**Date:** 2026-10-16
+**Date:** 2026-10-16 · **Folder:** [lectures/04-reinforcement-learning](lectures/04-reinforcement-learning/)
 
 **Topics:** mathematical notation · reward design · policy gradient methods · limitations · preference tuning with PPO (RLHF) · reasoning with GRPO (RLVR) · on-policy distillation
 
@@ -97,8 +97,16 @@ GRPO and on-policy distillation are covered in the guide and exercises; their co
 - Explain the PPO clipped objective and KL penalty
 - Implement the GRPO group-relative advantage
 - Design verifiable rewards
+- Explain GRPO's length and difficulty biases, and on-policy distillation with the reverse KL
 
-**Code (planned):** REINFORCE on a toy policy · PPO clipped loss · GRPO advantage and loss · verifiable reward functions
+**Code:**
+- [x] Verifiable rewards for a toy addition task
+- [x] REINFORCE on a softmax policy, with baselines, estimator variance and importance sampling
+- [x] Rollouts and per-token policy-gradient weights for the Lecture 03 `TinyLM`
+- [x] PPO clipped objective and its gradient, k1/k2/k3 KL estimators, KL-shaped rewards, GAE
+- [x] GRPO advantages and objective with DAPO and Dr. GRPO normalizations and clip-higher, trained on `TinyLM`
+- [x] On-policy distillation with the reverse KL, including a teacher prompt for self-distillation
+- [ ] PPO with a trained value head (coding exercise 2)
 
 ---
 

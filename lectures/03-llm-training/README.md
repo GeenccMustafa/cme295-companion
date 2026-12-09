@@ -47,7 +47,7 @@ After this lecture you should be able to:
 | 11 | [1:01:49](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=3709s) | Reinforcement Learning from Human Feedback (RLHF) | [dpo.py](l03/dpo.py) (objective and optimal policy) |
 | 12 | [1:05:38](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=3938s) | Direct Preference Optimization (DPO) | [dpo.py](l03/dpo.py) |
 | 13 | [1:12:08](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=4328s) | Reasoning | [Exercises](EXERCISES.md) |
-| 14 | [1:20:56](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=4856s) | Group Relative Policy Optimization (GRPO) | [Exercises](EXERCISES.md); code in Lecture 04 |
+| 14 | [1:20:56](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=4856s) | Group Relative Policy Optimization (GRPO) | [Exercises](EXERCISES.md); code in [Lecture 04](../04-reinforcement-learning/) |
 | 15 | [1:23:31](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=5011s) | On-Policy Distillation (OPD) | [Exercises](EXERCISES.md) |
 | 16 | [1:27:47](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=5267s) | End-to-end example | [demo.py](demo.py) |
 
