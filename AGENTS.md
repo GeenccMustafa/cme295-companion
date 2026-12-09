@@ -25,6 +25,7 @@ uv run python lectures/01-transformers/demo.py
 
 - `SYLLABUS.md`: the plan for every lecture, with checkboxes for what is implemented
 - `lectures/NN-name/`: `README.md` (guide), `EXERCISES.md`, `demo.py`, `lNN/` (package), `tests/`
+- `lNN/N_name.py`: modules numbered in reading order; `lNN/__init__.py` registers each as `lNN.name`, so imports use the short name (`from l01.attention import softmax`)
 - `REVIEW.md`: what a bad change looks like here
 - `.claude/skills/`: workflows for agents (see below)
 

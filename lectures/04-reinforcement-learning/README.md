@@ -35,29 +35,29 @@ After this lecture you should be able to:
 | # | Time | Topic | Code |
 |---|---|---|---|
 | 1 | [0:00](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=0s) | Introduction | |
-| 2 | [6:35](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=395s) | RL setup | [rewards.py](l04/rewards.py), [rollout.py](l04/rollout.py) |
-| 3 | [9:32](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=572s) | Reward design | [rewards.py](l04/rewards.py) |
-| 4 | [12:23](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=743s) | Policy gradient | [policy_gradient.py](l04/policy_gradient.py) |
-| 5 | [17:12](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=1032s) | Derivation of the gradient | [policy_gradient.py](l04/policy_gradient.py) |
-| 6 | [23:50](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=1430s) | REINFORCE | [policy_gradient.py](l04/policy_gradient.py) (`reinforce`) |
-| 7 | [25:51](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=1551s) | Importance sampling ratio | [policy_gradient.py](l04/policy_gradient.py), [rollout.py](l04/rollout.py) |
-| 8 | [33:22](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=2002s) | Challenges of policy gradients | [policy_gradient.py](l04/policy_gradient.py) (`estimator_variance`) |
-| 9 | [40:34](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=2434s) | Proximal Policy Optimization (PPO) | [ppo.py](l04/ppo.py) |
-| 10 | [42:49](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=2569s) | Value function and advantage | [ppo.py](l04/ppo.py) (`gae`) |
-| 11 | [51:16](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=3076s) | Policy ratio | [ppo.py](l04/ppo.py) |
-| 12 | [53:03](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=3183s) | Ratio clipping | [ppo.py](l04/ppo.py) (`clipped_surrogate`) |
-| 13 | [57:45](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=3465s) | KL Penalty | [ppo.py](l04/ppo.py) (`kl_estimate`, `kl_shaped_rewards`) |
-| 14 | [59:48](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=3588s) | Connection with DPO | [l03/dpo.py](../03-llm-training/l03/dpo.py), [Exercises](EXERCISES.md) |
-| 15 | [1:07:29](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4049s) | Group Relative Policy Optimization (GRPO) | [grpo.py](l04/grpo.py) |
-| 16 | [1:09:42](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4182s) | Comparison of GRPO and PPO | [grpo.py](l04/grpo.py), [ppo.py](l04/ppo.py) |
-| 17 | [1:18:25](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4705s) | Limitations of GRPO | [grpo.py](l04/grpo.py) (`token_weights`) |
-| 18 | [1:22:41](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4961s) | DAPO, Dr. GRPO | [grpo.py](l04/grpo.py) (`loss_type`, `eps_high`) |
-| 19 | [1:25:17](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=5117s) | On-Policy Distillation (OPD) | [distillation.py](l04/distillation.py) |
-| 20 | [1:39:32](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=5972s) | Self (OPSD) and Multi-Teacher (OPD) variants | [distillation.py](l04/distillation.py) (`teacher_prompts`), [Exercises](EXERCISES.md) |
+| 2 | [6:35](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=395s) | RL setup | [1_rewards.py](l04/1_rewards.py), [3_rollout.py](l04/3_rollout.py) |
+| 3 | [9:32](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=572s) | Reward design | [1_rewards.py](l04/1_rewards.py) |
+| 4 | [12:23](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=743s) | Policy gradient | [2_policy_gradient.py](l04/2_policy_gradient.py) |
+| 5 | [17:12](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=1032s) | Derivation of the gradient | [2_policy_gradient.py](l04/2_policy_gradient.py) |
+| 6 | [23:50](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=1430s) | REINFORCE | [2_policy_gradient.py](l04/2_policy_gradient.py) (`reinforce`) |
+| 7 | [25:51](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=1551s) | Importance sampling ratio | [2_policy_gradient.py](l04/2_policy_gradient.py), [3_rollout.py](l04/3_rollout.py) |
+| 8 | [33:22](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=2002s) | Challenges of policy gradients | [2_policy_gradient.py](l04/2_policy_gradient.py) (`estimator_variance`) |
+| 9 | [40:34](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=2434s) | Proximal Policy Optimization (PPO) | [4_ppo.py](l04/4_ppo.py) |
+| 10 | [42:49](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=2569s) | Value function and advantage | [4_ppo.py](l04/4_ppo.py) (`gae`) |
+| 11 | [51:16](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=3076s) | Policy ratio | [4_ppo.py](l04/4_ppo.py) |
+| 12 | [53:03](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=3183s) | Ratio clipping | [4_ppo.py](l04/4_ppo.py) (`clipped_surrogate`) |
+| 13 | [57:45](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=3465s) | KL Penalty | [4_ppo.py](l04/4_ppo.py) (`kl_estimate`, `kl_shaped_rewards`) |
+| 14 | [59:48](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=3588s) | Connection with DPO | [l03/8_dpo.py](../03-llm-training/l03/8_dpo.py), [Exercises](EXERCISES.md) |
+| 15 | [1:07:29](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4049s) | Group Relative Policy Optimization (GRPO) | [5_grpo.py](l04/5_grpo.py) |
+| 16 | [1:09:42](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4182s) | Comparison of GRPO and PPO | [5_grpo.py](l04/5_grpo.py), [4_ppo.py](l04/4_ppo.py) |
+| 17 | [1:18:25](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4705s) | Limitations of GRPO | [5_grpo.py](l04/5_grpo.py) (`token_weights`) |
+| 18 | [1:22:41](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4961s) | DAPO, Dr. GRPO | [5_grpo.py](l04/5_grpo.py) (`loss_type`, `eps_high`) |
+| 19 | [1:25:17](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=5117s) | On-Policy Distillation (OPD) | [6_distillation.py](l04/6_distillation.py) |
+| 20 | [1:39:32](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=5972s) | Self (OPSD) and Multi-Teacher (OPD) variants | [6_distillation.py](l04/6_distillation.py) (`teacher_prompts`), [Exercises](EXERCISES.md) |
 
 ## One update rule for every method
 
-Every method in this lecture samples responses, gives each response token a weight wₜ and follows the gradient of Σₜ wₜ log π_θ(yₜ | x, y₍<ₜ₎). [rollout.py](l04/rollout.py) implements that once for the Lecture 03 `TinyLM`; the methods only change the weights:
+Every method in this lecture samples responses, gives each response token a weight wₜ and follows the gradient of Σₜ wₜ log π_θ(yₜ | x, y₍<ₜ₎). [3_rollout.py](l04/3_rollout.py) implements that once for the Lecture 03 `TinyLM`; the methods only change the weights:
 
 | Method | Weight of token t of response i |
 |---|---|
@@ -117,16 +117,16 @@ Sources: [TRL GRPO trainer](https://huggingface.co/docs/trl/main/en/grpo_trainer
 
 ## Code in this folder
 
-This lecture trains the `TinyLM` of [l03/tiny_lm.py](../03-llm-training/l03/tiny_lm.py) and reuses `log_softmax` from [l03/metrics.py](../03-llm-training/l03/metrics.py); the demo also uses the chat template of [l03/sft.py](../03-llm-training/l03/sft.py). Lecture 03's [dpo.py](../03-llm-training/l03/dpo.py) holds the KL-regularized RLHF objective that PPO optimizes and DPO bypasses.
+This lecture trains the `TinyLM` of [l03/4_tiny_lm.py](../03-llm-training/l03/4_tiny_lm.py) and reuses `log_softmax` from [l03/1_metrics.py](../03-llm-training/l03/1_metrics.py); the demo also uses the chat template of [l03/5_sft.py](../03-llm-training/l03/5_sft.py). Lecture 03's [8_dpo.py](../03-llm-training/l03/8_dpo.py) holds the KL-regularized RLHF objective that PPO optimizes and DPO bypasses.
 
 | File | What it implements |
 |---|---|
-| [l04/rewards.py](l04/rewards.py) | Subjective and verifiable rewards, final-answer extraction, a toy addition task |
-| [l04/policy_gradient.py](l04/policy_gradient.py) | Softmax policy, score function, exact and REINFORCE gradients, estimator variance, importance sampling, REINFORCE training |
-| [l04/rollout.py](l04/rollout.py) | Sampling rollouts, scoring them in one pass, gradient of weighted token log-probabilities, gradient ascent |
-| [l04/ppo.py](l04/ppo.py) | Clipped surrogate and its gradient, k1/k2/k3 KL estimators, KL-shaped rewards, GAE, the PPO objective |
-| [l04/grpo.py](l04/grpo.py) | Group advantages, GRPO/DAPO/Dr. GRPO token weights, the GRPO objective, a full GRPO step on `TinyLM` |
-| [l04/distillation.py](l04/distillation.py) | Forward and reverse KL, mode seeking, reverse-KL gradient, on-policy distillation (with an optional teacher prompt for self-distillation) |
+| [l04/1_rewards.py](l04/1_rewards.py) | Subjective and verifiable rewards, final-answer extraction, a toy addition task |
+| [l04/2_policy_gradient.py](l04/2_policy_gradient.py) | Softmax policy, score function, exact and REINFORCE gradients, estimator variance, importance sampling, REINFORCE training |
+| [l04/3_rollout.py](l04/3_rollout.py) | Sampling rollouts, scoring them in one pass, gradient of weighted token log-probabilities, gradient ascent |
+| [l04/4_ppo.py](l04/4_ppo.py) | Clipped surrogate and its gradient, k1/k2/k3 KL estimators, KL-shaped rewards, GAE, the PPO objective |
+| [l04/5_grpo.py](l04/5_grpo.py) | Group advantages, GRPO/DAPO/Dr. GRPO token weights, the GRPO objective, a full GRPO step on `TinyLM` |
+| [l04/6_distillation.py](l04/6_distillation.py) | Forward and reverse KL, mode seeking, reverse-KL gradient, on-policy distillation (with an optional teacher prompt for self-distillation) |
 | [demo.py](demo.py) | Baseline variance, PPO clipping table, KL estimators, GRPO biases, then SFT → GRPO → on-policy distillation on an addition task |
 | [tests/](tests/) | Unit, property-based and gradient-checking tests, including midterm questions IV.6, IV.7, IV.9 and IV.10 |
 

@@ -42,12 +42,15 @@ lectures/NN-name/
 ├── EXERCISES.md       # Concepts + Coding
 ├── demo.py            # documented functions + main() guard
 ├── lNN/
-│   └── __init__.py    # package docstring listing the modules
+│   ├── __init__.py    # package docstring + READING_ORDER loader
+│   ├── 1_<first>.py   # modules numbered in reading order
+│   └── 2_<second>.py
 └── tests/             # test_<module>.py and test_<module>_properties.py
 ```
 
 - The folder name is the two-digit number and a short slug (`02-large-language-models`).
 - The package is `lNN` so that every lecture can be imported in one pytest run.
+- Module files are numbered in reading order, which is also dependency order: `1_tokenization.py`, `2_word2vec.py`, ... A module name cannot start with a digit, so `__init__.py` imports the numbered files in the order of its `READING_ORDER` tuple and registers each under its short name. Code, tests and docstrings always use the short name (`from l01.attention import softmax`); only file paths and README links carry the number. A new module gets the next number and an entry at the end of `READING_ORDER`.
 - The root `conftest.py` puts every lecture folder on `sys.path`, so tests and doctests need no per-lecture setup.
 - Within a lecture, import sibling modules relatively (`from .attention import ...`). Importing from an earlier lecture's package is encouraged when building on it (`from l01.attention import softmax`), because it shows how the ideas stack up. `demo.py` must then add that lecture's folder to `sys.path` too, and the README says which earlier modules are reused.
 

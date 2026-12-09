@@ -29,17 +29,17 @@ After this lecture you should be able to:
 | 2 | [3:43](https://www.youtube.com/watch?v=114i2Kz-LZA&t=223s) | Difference from last year's edition | |
 | 3 | [5:01](https://www.youtube.com/watch?v=114i2Kz-LZA&t=301s) | Class logistics | |
 | 4 | [12:42](https://www.youtube.com/watch?v=114i2Kz-LZA&t=762s) | Timeline | |
-| 5 | [16:56](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1016s) | Tokenization | [tokenization.py](l01/tokenization.py) |
-| 6 | [37:27](https://www.youtube.com/watch?v=114i2Kz-LZA&t=2247s) | Word2vec (CBOW, skip-gram) | [word2vec.py](l01/word2vec.py) |
-| 7 | [48:26](https://www.youtube.com/watch?v=114i2Kz-LZA&t=2906s) | RNN, LSTM | [rnn.py](l01/rnn.py) |
-| 8 | [55:18](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3318s) | Attention | [attention.py](l01/attention.py) |
-| 9 | [57:16](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3436s) | Self-attention mechanism | [attention.py](l01/attention.py) |
-| 10 | [59:54](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3594s) | Query, key, value | [attention.py](l01/attention.py) |
-| 11 | [1:09:35](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4175s) | Transformer architecture | [transformer.py](l01/transformer.py) |
-| 12 | [1:12:19](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4339s) | Input | [positional_encoding.py](l01/positional_encoding.py) |
-| 13 | [1:16:27](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4587s) | Transformer encoder | [transformer.py](l01/transformer.py) |
-| 14 | [1:18:19](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4699s) | Transformer decoder | [transformer.py](l01/transformer.py) |
-| 15 | [1:22:16](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4936s) | Computational tricks | [transformer.py](l01/transformer.py) |
+| 5 | [16:56](https://www.youtube.com/watch?v=114i2Kz-LZA&t=1016s) | Tokenization | [1_tokenization.py](l01/1_tokenization.py) |
+| 6 | [37:27](https://www.youtube.com/watch?v=114i2Kz-LZA&t=2247s) | Word2vec (CBOW, skip-gram) | [2_word2vec.py](l01/2_word2vec.py) |
+| 7 | [48:26](https://www.youtube.com/watch?v=114i2Kz-LZA&t=2906s) | RNN, LSTM | [3_rnn.py](l01/3_rnn.py) |
+| 8 | [55:18](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3318s) | Attention | [4_attention.py](l01/4_attention.py) |
+| 9 | [57:16](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3436s) | Self-attention mechanism | [4_attention.py](l01/4_attention.py) |
+| 10 | [59:54](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3594s) | Query, key, value | [4_attention.py](l01/4_attention.py) |
+| 11 | [1:09:35](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4175s) | Transformer architecture | [6_transformer.py](l01/6_transformer.py) |
+| 12 | [1:12:19](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4339s) | Input | [5_positional_encoding.py](l01/5_positional_encoding.py) |
+| 13 | [1:16:27](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4587s) | Transformer encoder | [6_transformer.py](l01/6_transformer.py) |
+| 14 | [1:18:19](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4699s) | Transformer decoder | [6_transformer.py](l01/6_transformer.py) |
+| 15 | [1:22:16](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4936s) | Computational tricks | [6_transformer.py](l01/6_transformer.py) |
 | 16 | [1:27:35](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5255s) | End-to-end example | [demo.py](demo.py) |
 
 ## Key formulas
@@ -89,12 +89,12 @@ q′(k) = (1 − ε) · 1[k = y] + ε / V
 
 | File | What it implements |
 |---|---|
-| [l01/tokenization.py](l01/tokenization.py) | BPE: train merges, tokenize, encode, decode |
-| [l01/word2vec.py](l01/word2vec.py) | Skip-gram with negative sampling, trained with hand-written gradients |
-| [l01/rnn.py](l01/rnn.py) | Vanilla RNN and the norm of ∂h_T/∂h_t, to see gradients vanish |
-| [l01/attention.py](l01/attention.py) | Softmax, scaled dot-product attention, causal and padding masks, multi-head attention |
-| [l01/positional_encoding.py](l01/positional_encoding.py) | Sinusoidal positional encoding |
-| [l01/transformer.py](l01/transformer.py) | LayerNorm, FFN, encoder and decoder layers, full model, greedy decoding, cross-entropy with label smoothing |
+| [l01/1_tokenization.py](l01/1_tokenization.py) | BPE: train merges, tokenize, encode, decode |
+| [l01/2_word2vec.py](l01/2_word2vec.py) | Skip-gram with negative sampling, trained with hand-written gradients |
+| [l01/3_rnn.py](l01/3_rnn.py) | Vanilla RNN and the norm of ∂h_T/∂h_t, to see gradients vanish |
+| [l01/4_attention.py](l01/4_attention.py) | Softmax, scaled dot-product attention, causal and padding masks, multi-head attention |
+| [l01/5_positional_encoding.py](l01/5_positional_encoding.py) | Sinusoidal positional encoding |
+| [l01/6_transformer.py](l01/6_transformer.py) | LayerNorm, FFN, encoder and decoder layers, full model, greedy decoding, cross-entropy with label smoothing |
 | [demo.py](demo.py) | Runs everything above and prints intermediate results |
 | [tests/](tests/) | One test file per module |
 

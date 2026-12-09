@@ -34,26 +34,26 @@ After this lecture you should be able to:
 | # | Time | Topic | Code |
 |---|---|---|---|
 | 1 | [0:00](https://www.youtube.com/watch?v=GaIeu3npx04&t=0s) | Introduction | |
-| 2 | [4:47](https://www.youtube.com/watch?v=GaIeu3npx04&t=287s) | BERT and encoder-only models | [l01/transformer.py](../01-transformers/l01/transformer.py) (encoder) |
-| 3 | [13:47](https://www.youtube.com/watch?v=GaIeu3npx04&t=827s) | GPT and decoder-only models | [model.py](l02/model.py) |
-| 4 | [16:10](https://www.youtube.com/watch?v=GaIeu3npx04&t=970s) | Encoder-decoder versus decoder-only | [model.py](l02/model.py) |
+| 2 | [4:47](https://www.youtube.com/watch?v=GaIeu3npx04&t=287s) | BERT and encoder-only models | [l01/6_transformer.py](../01-transformers/l01/6_transformer.py) (encoder) |
+| 3 | [13:47](https://www.youtube.com/watch?v=GaIeu3npx04&t=827s) | GPT and decoder-only models | [7_model.py](l02/7_model.py) |
+| 4 | [16:10](https://www.youtube.com/watch?v=GaIeu3npx04&t=970s) | Encoder-decoder versus decoder-only | [7_model.py](l02/7_model.py) |
 | 5 | [19:23](https://www.youtube.com/watch?v=GaIeu3npx04&t=1163s) | Scaling laws | [Exercises](EXERCISES.md) |
 | 6 | [26:49](https://www.youtube.com/watch?v=GaIeu3npx04&t=1609s) | Large language model definition | |
-| 7 | [29:05](https://www.youtube.com/watch?v=GaIeu3npx04&t=1745s) | Mixture of experts (MoE) | [moe.py](l02/moe.py) |
-| 8 | [33:11](https://www.youtube.com/watch?v=GaIeu3npx04&t=1991s) | MoE-based LLMs | [moe.py](l02/moe.py) |
-| 9 | [36:03](https://www.youtube.com/watch?v=GaIeu3npx04&t=2163s) | Load balancing loss | [moe.py](l02/moe.py) |
-| 10 | [45:36](https://www.youtube.com/watch?v=GaIeu3npx04&t=2736s) | Position embeddings | [rope.py](l02/rope.py) |
-| 11 | [1:01:58](https://www.youtube.com/watch?v=GaIeu3npx04&t=3718s) | Rotary position embeddings (RoPE) | [rope.py](l02/rope.py) |
-| 12 | [1:09:28](https://www.youtube.com/watch?v=GaIeu3npx04&t=4168s) | Sliding window attention (SWA) | [attention.py](l02/attention.py) |
-| 13 | [1:13:15](https://www.youtube.com/watch?v=GaIeu3npx04&t=4395s) | Grouped-query attention (GQA) | [attention.py](l02/attention.py) |
-| 14 | [1:18:13](https://www.youtube.com/watch?v=GaIeu3npx04&t=4693s) | Pre-norm versus post-norm | [normalization.py](l02/normalization.py), [model.py](l02/model.py) |
-| 15 | [1:19:41](https://www.youtube.com/watch?v=GaIeu3npx04&t=4781s) | LayerNorm versus RMSNorm | [normalization.py](l02/normalization.py) |
-| 16 | [1:21:09](https://www.youtube.com/watch?v=GaIeu3npx04&t=4869s) | Next token prediction | [decoding.py](l02/decoding.py) |
+| 7 | [29:05](https://www.youtube.com/watch?v=GaIeu3npx04&t=1745s) | Mixture of experts (MoE) | [5_moe.py](l02/5_moe.py) |
+| 8 | [33:11](https://www.youtube.com/watch?v=GaIeu3npx04&t=1991s) | MoE-based LLMs | [5_moe.py](l02/5_moe.py) |
+| 9 | [36:03](https://www.youtube.com/watch?v=GaIeu3npx04&t=2163s) | Load balancing loss | [5_moe.py](l02/5_moe.py) |
+| 10 | [45:36](https://www.youtube.com/watch?v=GaIeu3npx04&t=2736s) | Position embeddings | [3_rope.py](l02/3_rope.py) |
+| 11 | [1:01:58](https://www.youtube.com/watch?v=GaIeu3npx04&t=3718s) | Rotary position embeddings (RoPE) | [3_rope.py](l02/3_rope.py) |
+| 12 | [1:09:28](https://www.youtube.com/watch?v=GaIeu3npx04&t=4168s) | Sliding window attention (SWA) | [4_attention.py](l02/4_attention.py) |
+| 13 | [1:13:15](https://www.youtube.com/watch?v=GaIeu3npx04&t=4395s) | Grouped-query attention (GQA) | [4_attention.py](l02/4_attention.py) |
+| 14 | [1:18:13](https://www.youtube.com/watch?v=GaIeu3npx04&t=4693s) | Pre-norm versus post-norm | [1_normalization.py](l02/1_normalization.py), [7_model.py](l02/7_model.py) |
+| 15 | [1:19:41](https://www.youtube.com/watch?v=GaIeu3npx04&t=4781s) | LayerNorm versus RMSNorm | [1_normalization.py](l02/1_normalization.py) |
+| 16 | [1:21:09](https://www.youtube.com/watch?v=GaIeu3npx04&t=4869s) | Next token prediction | [6_decoding.py](l02/6_decoding.py) |
 | 17 | [1:35:22](https://www.youtube.com/watch?v=GaIeu3npx04&t=5722s) | Prompting | [Exercises](EXERCISES.md) |
 | 18 | [1:38:38](https://www.youtube.com/watch?v=GaIeu3npx04&t=5918s) | Context rot | [Exercises](EXERCISES.md) |
 | 19 | [1:41:42](https://www.youtube.com/watch?v=GaIeu3npx04&t=6102s) | Chain of thought (CoT) | [Exercises](EXERCISES.md) |
 
-The SwiGLU feed-forward network ([feedforward.py](l02/feedforward.py)) is not a chapter of its own, but every modern block and every MoE expert uses it.
+The SwiGLU feed-forward network ([2_feedforward.py](l02/2_feedforward.py)) is not a chapter of its own, but every modern block and every MoE expert uses it.
 
 ## Key formulas
 
@@ -89,7 +89,7 @@ P_T(wᵢ) = exp(xᵢ / T) / Σⱼ exp(xⱼ / T)
 
 ## Real model configurations
 
-The fields of [LMConfig](l02/model.py) correspond to keys in released `config.json` files:
+The fields of [LMConfig](l02/7_model.py) correspond to keys in released `config.json` files:
 
 | Concept | Config key | Mistral 7B | Mixtral 8x7B |
 |---|---|---|---|
@@ -108,17 +108,17 @@ Sources: [Mistral-7B-v0.1 config](https://huggingface.co/mistralai/Mistral-7B-v0
 
 ## Code in this folder
 
-This lecture reuses `softmax`, `causal_mask` and `scaled_dot_product_attention` from [l01/attention.py](../01-transformers/l01/attention.py), and `cross_entropy` from [l01/transformer.py](../01-transformers/l01/transformer.py).
+This lecture reuses `softmax`, `causal_mask` and `scaled_dot_product_attention` from [l01/4_attention.py](../01-transformers/l01/4_attention.py), and `cross_entropy` from [l01/6_transformer.py](../01-transformers/l01/6_transformer.py).
 
 | File | What it implements |
 |---|---|
-| [l02/normalization.py](l02/normalization.py) | RMSNorm; pre-norm vs post-norm explained in the docstring |
-| [l02/feedforward.py](l02/feedforward.py) | SwiGLU feed-forward network |
-| [l02/rope.py](l02/rope.py) | Rotary position embeddings and the explicit rotation matrix |
-| [l02/attention.py](l02/attention.py) | Grouped-query attention (MHA, GQA, MQA) with RoPE, sliding-window masks, receptive field, KV-cache size |
-| [l02/moe.py](l02/moe.py) | Top-k mixture of experts and the load-balancing loss |
-| [l02/decoding.py](l02/decoding.py) | Greedy search, beam search, temperature, top-k and top-p sampling |
-| [l02/model.py](l02/model.py) | Pre-norm decoder-only LM, dense or MoE, with generation |
+| [l02/1_normalization.py](l02/1_normalization.py) | RMSNorm; pre-norm vs post-norm explained in the docstring |
+| [l02/2_feedforward.py](l02/2_feedforward.py) | SwiGLU feed-forward network |
+| [l02/3_rope.py](l02/3_rope.py) | Rotary position embeddings and the explicit rotation matrix |
+| [l02/4_attention.py](l02/4_attention.py) | Grouped-query attention (MHA, GQA, MQA) with RoPE, sliding-window masks, receptive field, KV-cache size |
+| [l02/5_moe.py](l02/5_moe.py) | Top-k mixture of experts and the load-balancing loss |
+| [l02/6_decoding.py](l02/6_decoding.py) | Greedy search, beam search, temperature, top-k and top-p sampling |
+| [l02/7_model.py](l02/7_model.py) | Pre-norm decoder-only LM, dense or MoE, with generation |
 | [demo.py](demo.py) | Runs everything above and prints intermediate results |
 | [tests/](tests/) | Unit, property-based and differential tests (GQA is checked against Lecture 01's MHA) |
 

@@ -66,12 +66,16 @@ cme295-companion/
 │       ├── EXERCISES.md         # practice problems
 │       ├── SOLUTIONS.md         # worked answers to the numeric exercises
 │       ├── demo.py              # runnable walk-through
-│       ├── l04/                 # importable package with the implementations
+│       ├── l04/                 # the implementations, numbered in reading order:
+│       │   ├── 1_rewards.py     #   1_rewards.py, 2_policy_gradient.py, ...
+│       │   └── ...
 │       └── tests/               # pytest suite for this lecture
 └── pyproject.toml
 ```
 
 Each lecture's package has a unique name (`l01`, `l02`, ...) so that all lectures can be tested in one run.
+
+Inside a package the files are numbered in the order to read them (`1_tokenization.py`, `2_word2vec.py`, ...), which is also the order in which they build on each other. Read a lecture's README first, then the numbered files, then run its `demo.py`. In code the modules keep their short names: `from l01.attention import softmax` loads `l01/4_attention.py`.
 
 ## Working with AI coding agents
 

@@ -35,17 +35,17 @@ After this lecture you should be able to:
 | # | Time | Topic | Code |
 |---|---|---|---|
 | 1 | [0:00](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=0s) | Introduction | |
-| 2 | [3:36](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=216s) | Pretraining | [tiny_lm.py](l03/tiny_lm.py) |
-| 3 | [10:33](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=633s) | Cross-entropy loss | [metrics.py](l03/metrics.py), [tiny_lm.py](l03/tiny_lm.py) |
-| 4 | [17:15](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=1035s) | Data mixtures | [data.py](l03/data.py) |
-| 5 | [22:18](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=1338s) | Midtraining | [data.py](l03/data.py) (best-fit packing) |
-| 6 | [23:41](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=1421s) | Long context training | [long_context.py](l03/long_context.py) |
-| 7 | [31:47](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=1907s) | Supervised finetuning (SFT) | [sft.py](l03/sft.py) |
-| 8 | [40:15](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=2415s) | Low-Rank Adaptation (LoRA) | [lora.py](l03/lora.py) |
-| 9 | [46:37](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=2797s) | Preference tuning | [reward_model.py](l03/reward_model.py) |
-| 10 | [54:44](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=3284s) | Bradley-Terry formulation | [reward_model.py](l03/reward_model.py) |
-| 11 | [1:01:49](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=3709s) | Reinforcement Learning from Human Feedback (RLHF) | [dpo.py](l03/dpo.py) (objective and optimal policy) |
-| 12 | [1:05:38](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=3938s) | Direct Preference Optimization (DPO) | [dpo.py](l03/dpo.py) |
+| 2 | [3:36](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=216s) | Pretraining | [4_tiny_lm.py](l03/4_tiny_lm.py) |
+| 3 | [10:33](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=633s) | Cross-entropy loss | [1_metrics.py](l03/1_metrics.py), [4_tiny_lm.py](l03/4_tiny_lm.py) |
+| 4 | [17:15](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=1035s) | Data mixtures | [2_data.py](l03/2_data.py) |
+| 5 | [22:18](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=1338s) | Midtraining | [2_data.py](l03/2_data.py) (best-fit packing) |
+| 6 | [23:41](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=1421s) | Long context training | [3_long_context.py](l03/3_long_context.py) |
+| 7 | [31:47](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=1907s) | Supervised finetuning (SFT) | [5_sft.py](l03/5_sft.py) |
+| 8 | [40:15](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=2415s) | Low-Rank Adaptation (LoRA) | [6_lora.py](l03/6_lora.py) |
+| 9 | [46:37](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=2797s) | Preference tuning | [7_reward_model.py](l03/7_reward_model.py) |
+| 10 | [54:44](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=3284s) | Bradley-Terry formulation | [7_reward_model.py](l03/7_reward_model.py) |
+| 11 | [1:01:49](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=3709s) | Reinforcement Learning from Human Feedback (RLHF) | [8_dpo.py](l03/8_dpo.py) (objective and optimal policy) |
+| 12 | [1:05:38](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=3938s) | Direct Preference Optimization (DPO) | [8_dpo.py](l03/8_dpo.py) |
 | 13 | [1:12:08](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=4328s) | Reasoning | [Exercises](EXERCISES.md) |
 | 14 | [1:20:56](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=4856s) | Group Relative Policy Optimization (GRPO) | [Exercises](EXERCISES.md); code in [Lecture 04](../04-reinforcement-learning/) |
 | 15 | [1:23:31](https://www.youtube.com/watch?v=S3bCDcJhz4s&t=5011s) | On-Policy Distillation (OPD) | [Exercises](EXERCISES.md) |
@@ -53,7 +53,7 @@ After this lecture you should be able to:
 
 ## Why a tiny model with hand-written gradients
 
-Training needs gradients, and this repository uses NumPy only. Instead of an automatic-differentiation library, the training stages run on the neural probabilistic language model of Bengio et al. (2003) in [tiny_lm.py](l03/tiny_lm.py): a fixed window of previous tokens, one hidden layer and a softmax. Its backward pass fits on one screen, and every gradient is checked against finite differences. It exposes the same interface as the Lecture 02 Transformer (logits per position, row `t` scoring token `t + 1`), so the SFT, LoRA, reward-model and DPO code does not depend on the architecture.
+Training needs gradients, and this repository uses NumPy only. Instead of an automatic-differentiation library, the training stages run on the neural probabilistic language model of Bengio et al. (2003) in [4_tiny_lm.py](l03/4_tiny_lm.py): a fixed window of previous tokens, one hidden layer and a softmax. Its backward pass fits on one screen, and every gradient is checked against finite differences. It exposes the same interface as the Lecture 02 Transformer (logits per position, row `t` scoring token `t + 1`), so the SFT, LoRA, reward-model and DPO code does not depend on the architecture.
 
 ## Key formulas
 
@@ -103,18 +103,18 @@ Sources: [DeepSeek-V3 config](https://huggingface.co/deepseek-ai/DeepSeek-V3/blo
 
 ## Code in this folder
 
-This lecture reuses `rope_frequencies` from [l02/rope.py](../02-large-language-models/l02/rope.py) and `sample_next_token` from [l02/decoding.py](../02-large-language-models/l02/decoding.py). The tests compare against `cross_entropy` from [l01/transformer.py](../01-transformers/l01/transformer.py) and `apply_rope` from Lecture 02; the demo also uses the Lecture 01 BPE tokenizer and `softmax`.
+This lecture reuses `rope_frequencies` from [l02/3_rope.py](../02-large-language-models/l02/3_rope.py) and `sample_next_token` from [l02/6_decoding.py](../02-large-language-models/l02/6_decoding.py). The tests compare against `cross_entropy` from [l01/6_transformer.py](../01-transformers/l01/6_transformer.py) and `apply_rope` from Lecture 02; the demo also uses the Lecture 01 BPE tokenizer and `softmax`.
 
 | File | What it implements |
 |---|---|
-| [l03/metrics.py](l03/metrics.py) | Log-softmax, token log-probabilities, perplexity, bits per byte |
-| [l03/data.py](l03/data.py) | Mixture epochs, source sampling, concatenate-and-chunk, best-fit packing |
-| [l03/long_context.py](l03/long_context.py) | RoPE with arbitrary frequencies, position interpolation, NTK-aware base, YaRN frequencies and attention factor |
-| [l03/tiny_lm.py](l03/tiny_lm.py) | Word vocabulary, trainable fixed-window LM, weighted cross-entropy and its gradient, training loop, gradient checking |
-| [l03/sft.py](l03/sft.py) | Chat template with loss mask, batching, generating a reply |
-| [l03/lora.py](l03/lora.py) | LoRA layer with backward pass, adding adapters to a model, merging them |
-| [l03/reward_model.py](l03/reward_model.py) | Bradley-Terry probability and loss, rankings to pairs, preference pairs, reward model with a scalar head |
-| [l03/dpo.py](l03/dpo.py) | KL-regularized reward, optimal policy, implicit reward, DPO loss, gradient and training step |
+| [l03/1_metrics.py](l03/1_metrics.py) | Log-softmax, token log-probabilities, perplexity, bits per byte |
+| [l03/2_data.py](l03/2_data.py) | Mixture epochs, source sampling, concatenate-and-chunk, best-fit packing |
+| [l03/3_long_context.py](l03/3_long_context.py) | RoPE with arbitrary frequencies, position interpolation, NTK-aware base, YaRN frequencies and attention factor |
+| [l03/4_tiny_lm.py](l03/4_tiny_lm.py) | Word vocabulary, trainable fixed-window LM, weighted cross-entropy and its gradient, training loop, gradient checking |
+| [l03/5_sft.py](l03/5_sft.py) | Chat template with loss mask, batching, generating a reply |
+| [l03/6_lora.py](l03/6_lora.py) | LoRA layer with backward pass, adding adapters to a model, merging them |
+| [l03/7_reward_model.py](l03/7_reward_model.py) | Bradley-Terry probability and loss, rankings to pairs, preference pairs, reward model with a scalar head |
+| [l03/8_dpo.py](l03/8_dpo.py) | KL-regularized reward, optimal policy, implicit reward, DPO loss, gradient and training step |
 | [demo.py](demo.py) | Bits per byte under two tokenizers, packing, context extension, then pretraining → SFT → LoRA → reward model → DPO on one tiny model |
 | [tests/](tests/) | Unit, property-based and gradient-checking tests, including midterm questions III.4, III.9 and III.10 |
 

@@ -38,7 +38,7 @@ Pen-and-paper questions first, then coding tasks that extend the code in [l03/](
 
 ## Coding
 
-1. **Document masking.** In packed rows the window of [tiny_lm.py](l03/tiny_lm.py) can reach back into the previous document. Add an option that replaces every token before the current document's `[BOS]` with `[PAD]`, and test that the logits of a document no longer depend on its neighbour.
+1. **Document masking.** In packed rows the window of [4_tiny_lm.py](l03/4_tiny_lm.py) can reach back into the previous document. Add an option that replaces every token before the current document's `[BOS]` with `[PAD]`, and test that the logits of a document no longer depend on its neighbour.
 
 2. **AdamW.** Replace `sgd_step` with an AdamW optimizer (first and second moments, bias correction, decoupled weight decay). Compare the number of steps needed to reach a given loss in the demo, and count the extra memory per weight.
 
